@@ -1,0 +1,29 @@
+server:
+  port: 8085   # ✔ unique port for user-service
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:mysql://mysql-auth:3306/auth_db   # ✔ Docker service name
+    username: auth_user
+    password: auth_pass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+jwt:
+  secret: iyogiza8lv3b6QNoIBlVX4922ZG+RrdO0M1KOU/rSX8=
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
